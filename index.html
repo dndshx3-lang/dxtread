@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>DX tread | تحديات تمويل المتداولين</title>
+<meta name="claude:search" content="نموذج أولي عربي لموقع DX tread لتمويل المتداولين مع منصة تداول محاكاة ببيانات وهمية. يتصفح الزائر الخطط والقواعد ويجرّب فتح صفقات افتراضية ومتابعة حدود الخسارة.">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#f3f6f8;--sf:#fff;--tx:#0f2233;--mu:#566979;--ln:#d5dee5;--ac:#1456c8;--up:#0b7f62;--dn:#bd3340;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0d1b29;--sf:#142638;--tx:#e8eff5;--mu:#98abbc;--ln:#274057;--ac:#5b9bff;--up:#3cc9a0;--dn:#ff7b85}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0d1b29;--sf:#142638;--tx:#e8eff5;--mu:#98abbc;--ln:#274057;--ac:#5b9bff;--up:#3cc9a0;--dn:#ff7b85}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.7 "IBM Plex Sans Arabic",Tahoma,sans-serif}
+header,main,footer{max-width:960px;margin:auto;padding:14px 16px}
+.logo{display:flex;align-items:center;gap:8px;font-weight:700;font-size:20px;direction:ltr;justify-content:flex-end}
+nav{display:flex;gap:6px;overflow-x:auto;margin-top:10px}
+nav a{white-space:nowrap;color:var(--mu);text-decoration:none;padding:6px 12px;border-bottom:2px solid transparent}
+nav a.on{color:var(--tx);border-color:var(--ac)}
+h1{font-size:clamp(28px,7vw,46px);line-height:1.35;margin:24px 0 8px}h2{margin:24px 0 8px}
+p{max-width:65ch}.mu{color:var(--mu)}section{display:none}section.on{display:block}
+.btn,button{font:inherit;font-weight:700;background:var(--ac);color:var(--bg);border:0;border-radius:6px;padding:9px 18px;cursor:pointer;text-decoration:none;display:inline-block}
+.box{background:var(--sf);border:1px solid var(--ln);border-radius:8px;padding:14px;margin:10px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}
+.wrap{overflow-x:auto}table{width:100%;border-collapse:collapse}td,th{padding:8px;border-bottom:1px solid var(--ln);text-align:start;white-space:nowrap}
+select,input,textarea{font:inherit;width:100%;padding:8px;background:var(--bg);color:var(--tx);border:1px solid var(--ln);border-radius:6px}
+canvas{width:100%;height:240px;direction:ltr}.up{color:var(--up)}.dn{color:var(--dn)}
+#buy{background:var(--up)}#sell{background:var(--dn)}
+.demo{border:2px dashed var(--dn);color:var(--dn);padding:6px 10px;border-radius:6px;font-weight:700}
+b.n{font-size:20px;display:block;direction:ltr;text-align:right}
+details{border-bottom:1px solid var(--ln);padding:10px 0}footer{color:var(--mu);font-size:13px}
+.hero{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px;align-items:center;background:#0b2447;color:#fff;border-radius:16px;padding:28px 20px;margin-top:8px}
+.hero h1{margin:0 0 8px}.hero .btn{background:#fff;color:#0b2447;margin-inline-end:8px}.hero .alt{background:none;color:#fff;border:1px solid #fff}
+.card{background:#fff;color:#0f2233;border-radius:10px;padding:14px}.card div{display:flex;justify-content:space-between;border-bottom:1px solid #d5dee5;padding:6px 0}
+.pick{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.pick button{background:var(--sf);color:var(--tx);border:1px solid var(--ln)}.pick button[aria-pressed=true]{background:var(--ac);border-color:var(--ac);color:var(--bg)}
+.fee{font-size:36px;font-weight:700;color:var(--ac)}progress{width:100%;height:10px;accent-color:var(--ac)}
+:root,:root[data-theme]:root,:root:not([data-theme=light]):root{color-scheme:dark;--bg:#070d18;--sf:rgba(18,29,48,.92);--tx:#eef3fb;--mu:#9fb0c8;--ln:#243755;--ac:#5b9bff;--up:#26c99a;--dn:#ff6b78}
+body{background:var(--bg)}#bg{position:fixed;inset:0;width:100%;height:100%;z-index:-1;opacity:.22;pointer-events:none}
+.hero{background:linear-gradient(135deg,#0e2a5c,#0a1730)}#ch{height:300px;direction:ltr}#tv{height:460px}
+</style></head><body><canvas id="bg" aria-hidden="true"></canvas>
+<header>
+<div class="logo">DX tread <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="8" fill="var(--ac)"/><path d="M7 24l7-8 5 5 8-11" fill="none" stroke="var(--bg)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+<nav><a href="#home">الرئيسية</a><a href="#login">تسجيل الدخول</a><a href="#plans">التحديات والأسعار</a><a href="#trade">المنصة التجريبية</a><a href="#market">السوق الحي</a><a href="#scale">التوسّع والشركاء</a><a href="#pay">الدفع</a><a href="#about">من نحن</a><a href="#faq">الأسئلة</a><a href="#legal">الشروط</a></nav>
+</header>
+<main>
+<section id="home"><div class="hero"><div><h1>تداول بانضباط، وارتقِ مرحلة بعد مرحلة</h1><p>تحديات بمرحلة أو مرحلتين، بقواعد معلنة قبل الدفع ولوحة تتابع كل حد.</p><a class="btn" href="#plans">اختر تحديك</a><a class="btn alt" href="#trade">جرّب المنصة</a></div>
+<div class="card"><b>مثال: تحدي $50,000 بمرحلتين</b><div><span>هدف المرحلة الأولى</span><b>$4,000</b></div><div><span>الخسارة اليومية</span><b>$2,500</b></div><div><span>الخسارة الإجمالية</span><b>$5,000</b></div><div><span>أيام التداول الدنيا</span><b>5</b></div></div></div>
+<h2>من التحدي إلى المكافأة</h2><div class="grid"><div class="box"><h3>1. التقييم</h3><p>تحقق الهدف دون تجاوز حدود الخسارة.</p></div><div class="box"><h3>2. التحقق</h3><p>تثبت الأداء بهدف أقل في نموذج المرحلتين.</p></div><div class="box"><h3>3. الحساب المتقدم</h3><p>حساب محاكاة مع أهلية لمكافأة تعاقدية بعد المراجعة.</p></div></div>
+<h2>ما ستجده في المنصة</h2><div class="grid"><div class="box"><b>شارت وشموع</b><p>داخل المتصفح دون تثبيت.</p></div><div class="box"><b>إدارة المخاطر</b><p>وقف خسارة وجني ربح وإيقاف آلي.</p></div><div class="box"><b>قواعد ثابتة</b><p>لا تتغير شروطك بعد الشراء.</p></div></div>
+<p class="mu">جميع الحسابات والصفقات محاكاة، ولا يُرسل أي أمر إلى سوق حقيقي.</p></section>
+<section id="plans"><h2>ابنِ تحديك</h2><p class="mu">الأسعار والنسب أمثلة تُعتمد قبل الإطلاق.</p>
+<div class="pick" id="type"><button data-v="2">مرحلتان</button><button data-v="1">مرحلة واحدة</button></div>
+<div class="pick" id="size" dir="ltr"></div><div class="box"><div class="fee" id="fee"></div><div class="wrap"><table id="rules"></table></div><p class="mu">الدفع غير مفعّل في هذا النموذج.</p></div>
+<h2>حاسبة المكافأة التوضيحية</h2><div class="box"><label>ربح المحاكاة المؤهل: <b id="rv"></b><input id="rr" type="range" min="0" max="10000" step="100" value="2000"></label><p>المكافأة بنسبة 80% (مثال): <b id="rw"></b></p><p class="mu">مكافأة تعاقدية مشروطة وليست أرباح تداول حقيقي ولا وعداً بدخل.</p></div></section>
+<section id="trade">
+<p class="demo">DEMO DATA: أسعار مصطنعة وليست أسعار سوق. حساب تجريبي $10,000.</p>
+<div class="grid">
+<div class="box">الرصيد<b class="n" id="bal"></b></div><div class="box">Equity<b class="n" id="eq"></b></div>
+<div class="box">الربح العائم<b class="n" id="fl"></b></div><div class="box">حالة التحدي<b id="st"></b></div></div>
+<div class="box"><label>التقدم نحو هدف $800<progress id="pt" max="800"></progress></label><label>المستخدم من حد الخسارة $500<progress id="pd" max="500"></progress></label></div>
+<div class="box"><select id="sym" aria-label="الرمز"><option>EURUSD</option><option>GBPUSD</option><option>USDJPY</option><option>XAUUSD</option><option>BTCUSD</option></select>
+<p dir="ltr">Bid <b id="bid" class="dn"></b> &nbsp; Ask <b id="ask" class="up"></b></p><div id="ch"></div></div>
+<div class="box"><div class="grid"><label>الحجم (لوت)<input id="lot" type="number" value="0.1" min="0.01" max="1" step="0.01"></label><label>وقف الخسارة<input id="sl" type="number" step="any"></label><label>جني الربح<input id="tp" type="number" step="any"></label></div>
+<p><button id="buy">شراء</button> <button id="sell">بيع</button> <button id="rs">إعادة ضبط</button></p><p id="msg" role="status"></p></div>
+<h2>الصفقات المفتوحة</h2><div class="wrap box"><table id="op"></table></div>
+<h2>السجل</h2><div class="wrap box"><table id="hs"></table></div>
+</section>
+<section id="market"><h2>السوق الحي من TradingView</h2><p class="mu">للمتابعة والتحليل فقط. أوامر المنصة التجريبية لا تُنفّذ على هذه الأسعار.</p><div class="box" id="tv"><p id="tvm">يظهر الشارت الحي عند استضافة الموقع على نطاقك، ولا يعمل داخل معاينة Claude.</p><a href="https://www.tradingview.com/" target="_blank" rel="noopener">الشارت من TradingView</a></div></section>
+<section id="scale"><h2>خطة التوسّع (مقترحة)</h2><div class="box"><p>زيادة رصيد المحاكاة 25%% بعد 4 أشهر من الأداء المنضبط وبلوغ 10%% ربحاً، وفق مراجعة.</p></div><h2>برنامج الشركاء (مقترح)</h2><div class="box"><p>عمولة على المبيعات المؤكدة عبر رابط الإحالة، مع الإفصاح عن العلاقة في كل إعلان.</p></div></section>
+<section id="pay"><h2>الدفع بالعملات الرقمية</h2><p class="demo">الدفع غير مفعّل. لا ترسل أي مبلغ.</p><div class="box"><label>العملة والشبكة<select><option>USDT (TRC20)</option><option>USDT (ERC20)</option><option>USDC (ERC20)</option><option>BTC</option></select></label><p>المبلغ للخطة المختارة: <b id="due"></b></p><p class="mu">عنوان المحفظة: يُعرض بعد تفعيل التحقق الآلي من الدفع وإنشاء الحساب.</p><button disabled>ادفع الآن</button></div></section>
+<section id="about"><h2>من نحن</h2><p>DX tread مشروع لتقييم المتداولين في بيئة محاكاة، يقوم على قواعد معلنة وإدارة مخاطر واضحة.</p><h2>الدعم والاعتراضات</h2><div class="box"><p>قناة الدعم تُفتح مع الإطلاق. يحق للمتداول الاعتراض على أي نتيجة، ويوثّق القرار.</p></div></section>
+<section id="login"><h2>تسجيل الدخول</h2><div class="box" id="lf"><p class="mu">دخول تجريبي دون كلمة مرور. تُستخدم بياناتك لإصدار الشهادة وإرسالها إلى بريدك عند تفعيل الإرسال.</p><label>الاسم الكامل<input id="un" maxlength="40" autocomplete="name"></label><label>البريد الإلكتروني<input id="um" type="email" autocomplete="email" dir="ltr"></label><label>حجم الحساب المختار<select id="us"><option>5000</option><option selected>10000</option><option>25000</option><option>50000</option><option>100000</option></select></label><p><button id="go">دخول وإصدار الشهادة</button></p><p id="le" role="status"></p></div>
+<div id="me" hidden><p id="hi"></p><img id="cert" alt="شهادة التسجيل" style="width:100%;border-radius:8px"><p class="mu">لحفظ الشهادة اضغط مطولاً على الصورة.</p><button id="out">تسجيل الخروج</button></div></section>
+<section id="faq"><h2>الأسئلة الشائعة</h2>
+<details><summary>هل هذا تداول حقيقي؟</summary><p>لا. كل الصفقات محاكاة داخلية.</p></details>
+<details><summary>هل المكافأة سحب أرباح؟</summary><p>لا. هي مكافأة تعاقدية وفق سياسة منشورة وشروط أهلية.</p></details>
+<details><summary>هل أحتاج MT5؟</summary><p>لا، المنصة تعمل داخل المتصفح.</p></details>
+</section>
+<section id="legal"><h2>قواعد التداول (مسودة)</h2><ul><li>يُمنع استغلال تأخر الأسعار والمراجحة والتحوّط الجماعي بين الحسابات.</li><li>يُوقف الحساب فور بلوغ حد الخسارة.</li><li>تُراجع الحسابات يدوياً قبل أي مكافأة.</li></ul><h2>الخصوصية والاسترداد</h2><p>لا يجمع هذا النموذج بيانات شخصية. سياسة الاسترداد تُعتمد قبل قبول أي دفعة.</p><h2>الشروط والإفصاح (مسودة)</h2>
+<p>هذه مسودة غير معتمدة قانونياً. الخدمة تقييم في بيئة محاكاة وليست وساطة أو استثماراً. رسوم التحدي لا تضمن النجاح أو أي مكافأة. تُنشر سياسات الخصوصية والاسترداد والمكافآت بعد المراجعة القانونية، وقبل قبول أي دفعة.</p>
+</section>
+</main>
+<footer>DX tread، نموذج أولي للمرحلة الأولى. غير متاح للبيع.</footer>
+<script src="https://cdn.jsdelivr.net/npm/lightweight-charts@4.2.0/dist/lightweight-charts.standalone.production.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+const S={EURUSD:[1.1,.00012,100000,5],GBPUSD:[1.27,.00015,100000,5],USDJPY:[150,.015,100000,3],XAUUSD:[2400,.3,100,2],BTCUSD:[60000,20,1,2]};
+var n=0;let P={},C={},bal,pos,hist,end;
+for(const k in S){let p=S[k][0];C[k]=[];for(let i=0;i<50;i++){let o=p,h=p,l=p;for(let j=0;j<5;j++){p+=(Math.random()-.5)*S[k][1]*3;h=Math.max(h,p);l=Math.min(l,p)}C[k].push([o,h,l,p])}P[k]=p}
+const bid=k=>P[k]-S[k][1]/2,ask=k=>P[k]+S[k][1]/2,f=(k,v)=>v.toFixed(S[k][3]),m=v=>(v<0?'-$':'$')+Math.abs(v).toFixed(2);
+function pl(t){const x=t.d>0?bid(t.k):ask(t.k);let v=(x-t.e)*t.d*t.v*S[t.k][2];return t.k=='USDJPY'?v/x:v}
+function reset(){bal=10000;pos=[];hist=[];end='';$('msg').textContent='';draw()}
+function close(i,why){const t=pos.splice(i,1)[0],v=pl(t);bal+=v;hist.unshift({...t,pnl:v,why})}
+function open(d){const k=$('sym').value,v=+$('lot').value,sl=+$('sl').value,tp=+$('tp').value,e=d>0?ask(k):bid(k),x=d>0?bid(k):ask(k);
+let err=end?'التحدي متوقف. أعد الضبط.':!(v>=.01&&v<=1)?'الحجم بين 0.01 و1 لوت.':pos.length>=5?'الحد 5 صفقات مفتوحة.':sl&&(x-sl)*d<=0?'وقف الخسارة في الجهة الخطأ.':tp&&(tp-x)*d<=0?'جني الربح في الجهة الخطأ.':'';
+if(!err)pos.push({k,d,v,e,sl,tp});$('msg').textContent=err||'فُتحت الصفقة.';draw()}
+function check(){for(let i=pos.length-1;i>=0;i--){const t=pos[i],x=t.d>0?bid(t.k):ask(t.k);if(t.sl&&(x-t.sl)*t.d<=0)close(i,'وقف');else if(t.tp&&(x-t.tp)*t.d>=0)close(i,'هدف')}
+const eq=bal+pos.reduce((a,t)=>a+pl(t),0);
+if(!end&&eq<=9500){end='راسب: تجاوز حد الخسارة اليومي';while(pos.length)close(0,'إغلاق إجباري')}}
+function draw(){const k=$('sym').value,fl=pos.reduce((a,t)=>a+pl(t),0),eq=bal+fl;
+$('bal').textContent=m(bal);$('eq').textContent=m(eq);$('fl').textContent=m(fl);$('fl').className='n '+(fl<0?'dn':'up');
+$('st').textContent=end||(eq>=10800?'بلغت الهدف، بانتظار 5 أيام تداول':'نشط');
+$('pt').value=Math.max(0,eq-10000);$('pd').value=Math.max(0,10000-eq);
+$('bid').textContent=f(k,bid(k));$('ask').textContent=f(k,ask(k));
+$('op').innerHTML=pos.length?pos.map((t,i)=>`<tr><td>${t.k}</td><td>${t.d>0?'شراء':'بيع'} ${t.v}</td><td>${f(t.k,t.e)}</td><td class="${pl(t)<0?'dn':'up'}">${m(pl(t))}</td><td><button data-i="${i}">إغلاق</button></td></tr>`).join(''):'<tr><td>لا توجد صفقات. اضغط شراء أو بيع.</td></tr>';
+$('hs').innerHTML=hist.length?hist.map(t=>`<tr><td>${t.k}</td><td>${t.d>0?'شراء':'بيع'} ${t.v}</td><td>${m(t.pnl)}</td><td>${t.why}</td></tr>`).join(''):'<tr><td>لم تُغلق أي صفقة بعد.</td></tr>';chart(k)}
+let LC,SR,now=Math.floor(Date.now()/1000);
+function chart(k){const el=$('ch');if(!window.LightweightCharts){el.textContent='تعذّر تحميل الشارت.';return}if(!el.clientWidth)return;
+if(!LC){LC=LightweightCharts.createChart(el,{autoSize:true,layout:{background:{color:'transparent'},textColor:'#9fb0c8'},grid:{vertLines:{color:'#1b2a43'},horzLines:{color:'#1b2a43'}},timeScale:{timeVisible:true}});SR=LC.addCandlestickSeries({upColor:'#26c99a',downColor:'#ff6b78',wickUpColor:'#26c99a',wickDownColor:'#ff6b78',borderVisible:false})}
+SR.applyOptions({priceFormat:{type:'price',precision:S[k][3],minMove:10**-S[k][3]}});const t=now+Math.floor(n/5)*5;
+SR.setData(C[k].map((x,i)=>({time:t-(C[k].length-1-i)*5,open:x[0],high:x[1],low:x[2],close:x[3]})))}
+setInterval(()=>{n++;for(const k in S){P[k]+=(Math.random()-.5)*S[k][1]*3;let z=C[k].at(-1);z[1]=Math.max(z[1],P[k]);z[2]=Math.min(z[2],P[k]);z[3]=P[k];if(n%5==0){C[k].push([P[k],P[k],P[k],P[k]]);C[k].shift()}}check();draw()},1000);
+$('buy').onclick=()=>open(1);$('sell').onclick=()=>open(-1);$('rs').onclick=reset;
+$('op').onclick=e=>{const i=e.target.dataset.i;if(i!==undefined){close(+i,'يدوي');draw()}};
+$('sym').onchange=()=>{$('sl').value=$('tp').value='';draw()};
+function route(){const h=location.hash.slice(1),id=['home','login','plans','trade','market','scale','pay','about','faq','legal'].includes(h)?h:'home';document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id==id));document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.hash=='#'+id));draw();scrollTo(0,0)}
+let tvOn=0;function tv(){if(tvOn||location.hash!='#market')return;tvOn=1;const w=document.createElement('script');w.src='https://s3.tradingview.com/tv.js';w.onload=()=>{$('tvm').textContent='';const d=document.createElement('div');d.id='tvw';d.style.height='400px';$('tvm').after(d);new TradingView.widget({container_id:'tvw',autosize:true,symbol:'FX:EURUSD',interval:'15',theme:'dark',locale:'ar_AE',allow_symbol_change:true})};document.head.append(w)}
+addEventListener('hashchange',tv);addEventListener('hashchange',route);reset();route();
+const F={5000:59,10000:99,25000:199,50000:329,100000:549},usd=v=>'$'+Math.round(v).toLocaleString('en-US');let T=2,Z=50000;
+function plan(){$('size').innerHTML=Object.keys(F).map(z=>`<button data-v="${z}" aria-pressed="${z==Z}">${z/1000}K</button>`).join('');
+for(const b of $('type').children)b.setAttribute('aria-pressed',b.dataset.v==T);
+$('due').textContent=$('fee').textContent=usd(T==2?F[Z]:F[Z]*1.15);
+const R=[['هدف المرحلة الأولى',usd(Z*(T==2?.08:.1))],['هدف المرحلة الثانية',T==2?usd(Z*.05):'لا توجد'],['الخسارة اليومية',usd(Z*(T==2?.05:.03))],['الخسارة الإجمالية',usd(Z*(T==2?.1:.06))],['أيام التداول الدنيا',5]];
+$('rules').innerHTML=R.map(r=>`<tr><td>${r[0]}</td><th>${r[1]}</th></tr>`).join('')}
+$('type').onclick=e=>{if(e.target.dataset.v){T=+e.target.dataset.v;plan()}};$('size').onclick=e=>{if(e.target.dataset.v){Z=+e.target.dataset.v;plan()}};
+$('rr').oninput=()=>{$('rv').textContent=usd($('rr').value);$('rw').textContent=usd($('rr').value*.8)};plan();$('rr').oninput();
+tv();
+const B=$('bg'),G=B.getContext('2d');let K=[],mx=-999,off=0;
+function size(){B.width=innerWidth;B.height=innerHeight;let y=B.height/2;K=Array.from({length:Math.ceil(B.width/18)+2},()=>{const o=y;y=Math.min(B.height*.8,Math.max(B.height*.2,y+(Math.random()-.5)*90));return[o,y]})}
+function anim(){G.clearRect(0,0,B.width,B.height);off+=.3;if(off>=18){off=0;const o=K.at(-1)[1];K.push([o,Math.min(B.height*.8,Math.max(B.height*.2,o+(Math.random()-.5)*90))]);K.shift()}
+K.forEach(([o,c],i)=>{const x=i*18-off,l=Math.abs(x-mx)<70?1.8:1;G.fillStyle=c<o?'#26c99a':'#ff6b78';G.fillRect(x+5,Math.min(o,c)-12*l,1,Math.abs(o-c)+24*l);G.fillRect(x,Math.min(o,c),11,Math.abs(o-c)*l+2)});
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches)requestAnimationFrame(anim)}
+addEventListener('pointermove',e=>mx=e.clientX);addEventListener('resize',size);size();anim();
+const MAIL_URL='https://script.google.com/macros/s/AKfycbxxmOLT-hu1vUK1bVA1upxEZctCuGOA84VUgr5_IFrkbOnM7TQ46dqz23p6qLjB5-4MJg/exec'; // ضع هنا رابط تطبيق الويب من Apps Script
+let U=null;try{U=JSON.parse(localStorage.getItem('dxu'))}catch(e){}
+function cert(){const c=document.createElement('canvas');c.width=1600;c.height=1130;const g=c.getContext('2d'),gold='#d9b25f';
+const bg=g.createLinearGradient(0,0,1600,1130);bg.addColorStop(0,'#0e2a5c');bg.addColorStop(1,'#060b16');g.fillStyle=bg;g.fillRect(0,0,1600,1130);
+g.strokeStyle=gold;g.lineWidth=6;g.strokeRect(40,40,1520,1050);g.lineWidth=2;g.strokeRect(62,62,1476,1006);
+g.textAlign='center';g.direction='rtl';const t=(x,y,z,col,w)=>{g.fillStyle=col||'#eef3fb';g.font=`${w||400} ${z}px "IBM Plex Sans Arabic",Tahoma,sans-serif`;g.fillText(x,800,y,1350)};
+g.direction='ltr';t('DX tread',170,64,gold,700);g.direction='rtl';t('شهادة تسجيل تجريبية',300,70,null,700);t('تشهد المنصة بأن',400,34,'#9fb0c8');t(U.n,520,86,gold,700);g.fillStyle=gold;g.fillRect(450,555,700,3);
+t('سجّل في البيئة التجريبية واختار حساب محاكاة بحجم',640,36);g.direction='ltr';t('$'+(+U.s).toLocaleString('en-US'),760,96,null,700);g.direction='rtl';
+t('التاريخ: '+U.d+'   |   الرقم: '+U.id,880,32,'#9fb0c8');t('ليست إثبات شراء أو تمويل أو اجتياز تحدٍ، ولا قيمة مالية لها',990,30,'#ff8a93',700);return c.toDataURL('image/png')}
+function me(){$('lf').hidden=!!U;$('me').hidden=!U;if(U){$('hi').textContent='أهلاً '+U.n;document.fonts.ready.then(()=>{if(U)$('cert').src=cert()})}}
+$('go').onclick=()=>{const n=$('un').value.trim(),e=$('um').value.trim();if(n.length<3||!/^\S+@\S+\.\S+$/.test(e)){$('le').textContent='اكتب اسمك وبريداً صحيحاً.';return}
+U={n,e,s:$('us').value,d:new Date().toLocaleDateString('en-GB'),id:'DX-'+Date.now().toString(36).toUpperCase()};try{localStorage.setItem('dxu',JSON.stringify(U))}catch(x){}me();
+if(MAIL_URL)fetch(MAIL_URL,{method:'POST',mode:'no-cors',body:JSON.stringify({n:U.n,e:U.e,s:U.s})}).catch(()=>{})};
+$('out').onclick=()=>{U=null;try{localStorage.removeItem('dxu')}catch(x){}me()};me();
+</script></body></html>
